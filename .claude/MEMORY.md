@@ -4,10 +4,11 @@ Mémoire partagée et versionnée : décisions, préférences, points ouverts. �
 
 ## Point de reprise
 
-- **2026-12-01** — Branche `feature/01-choice-intruments` (fork du dépôt de référence). Dépôt toujours en pré-installation : documentation et configuration uniquement. `CLAUDE.md` complété (§3 environnement Windows/WSL, §4.5 sécurité, §9 cahier des charges et fichiers racine). `documentation-dev/` ne contient que `_modele.md` et la fiche du 2026-12-01. Étape 0 inachevée : famille d'instruments et public cible encore `[VOTRE CHOIX]` dans le `README.md` ; le `README.md` mentionne anglais + français comme langues, à confirmer avant de les reporter dans « Décisions ». Aucun squelette Symfony, aucun `compose.yaml`, aucun test. Prochaine étape : terminer l'étape 0, puis étape 1 (stack Docker, agent `devops`) de `PLAN.md`.
+- **2026-12-01** — Branche `feature/02-repare-with-doctor` (fork du dépôt de référence). Dépôt toujours en pré-installation : documentation et configuration uniquement. `CLAUDE.md` complété (§3 environnement Windows/WSL, §4.5 sécurité, §9 cahier des charges et fichiers racine) et `PLAN.md` (étape 0) mis à jour en conséquence. Fiches du 2026-12-01 dans `documentation-dev/`. Étape 0 inachevée : famille d'instruments et public cible encore `[VOTRE CHOIX]` dans le `README.md` ; le `README.md` mentionne anglais + français comme langues, à confirmer avant de les reporter dans « Décisions ». Aucun squelette Symfony, aucun `compose.yaml`, aucun test. Prochaine étape : terminer l'étape 0, puis étape 1 (stack Docker, agent `devops`) de `PLAN.md`.
 
 ## À faire
 
+- [ ] Terminer l'étape 0 de `PLAN.md` : famille d'instruments, public cible, langues (à reporter dans le `README.md` et dans « Décisions »)
 - [ ] Créer la stack Docker de dev (`compose.yaml` : `nginx`, `php` 8.5-fpm, `database` MariaDB 11.4, `phpmyadmin`, `mailer` Mailpit) — agent `devops`
 - [ ] Générer le squelette Symfony 7.4 LTS `--webapp` — agent `dev-symfony`
 - [ ] Installer les bundles de la stack (Vich, Liip, EasyAdmin 5, Symfony UX, fixtures + Foundry)
