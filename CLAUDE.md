@@ -34,6 +34,8 @@ Cinq services : `nginx`, `php` (8.5-fpm), `database` (MariaDB 11.4), `phpmyadmin
 ## 3. Commandes Utiles (Référence Agent — Exécution via le conteneur `php`)
 Toutes les commandes CLI (Composer, Symfony Console, PHPUnit) doivent être exécutées **à l'intérieur du conteneur `php`** (`docker compose exec php ...`) :
 
+> **Environnement :** Claude Code tourne côté Windows et voit le dépôt via le chemin réseau `\\wsl.localhost\Ubuntu-22.04\home\...`. Lancer `docker compose` depuis la racine du projet ; les fichiers restent dans le système de fichiers Linux (jamais sous `/mnt/c/...`).
+
 - **Démarrer la stack Docker :** `docker compose up -d --build`
 - **Accès aux interfaces de dev :**
   - Site Symfony (via Nginx) : `http://localhost:8000`
@@ -73,6 +75,12 @@ Toutes les commandes CLI (Composer, Symfony Console, PHPUnit) doivent être exé
   2. *Simuler Échec / Fonds insuffisants* (retour au checkout avec message Flash).
   3. *Simuler Abandon* (transition vers `cancelled`).
 - **Architecture Extensible :** Isoler la logique derrière une interface `PaymentGatewayInterface` pour permettre de basculer facilement vers Stripe Test Mode (via le composant `Webhook` de Symfony) sans toucher aux contrôleurs.
+
+### 4.5 Sécurité
+- **Rôles :** `ROLE_USER` et `ROLE_ADMIN` ; le back-office EasyAdmin est réservé à `ROLE_ADMIN`.
+- **Formulaires :** mots de passe hachés, protection CSRF sur tous les formulaires.
+- **Uploads :** images contrôlées (type, taille, nom de fichier).
+- **Audits obligatoires** par `auditeur-securite` : après l'authentification, après le paiement factice, et avant la préproduction.
 
 ---
 
@@ -115,6 +123,11 @@ Mémoire partagée et versionnée (décisions, préférences, points ouverts) �
 ---
 
 ## 9. Documentation de référence
+
+Fichiers existants à la racine :
+- `Cahier des charges — TP-WEB2026 Symfony With Claude.md` : périmètre fonctionnel (7 modules), livrables, critères d'évaluation et dates (30 novembre → 14 décembre).
+- `PLAN.md` : feuille de route par étapes (0 à 13) avec l'agent à utiliser pour chacune.
+- `PREREQUIS.md` (outils du poste) et `RESUME.md` (commandes Claude Code).
 
 À lire seulement quand la tâche le demande. **Ces fichiers ne sont pas encore rédigés** : les créer (agent `redacteur-docs` ; ADR de `decisions/` : agent `architecte`) au fur et à mesure que les éléments correspondants existent.
 - Architecture : `docs/architecture/overview.md`
